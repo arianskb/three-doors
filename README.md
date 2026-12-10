@@ -1,88 +1,38 @@
-<div align="center">
-
 # 🚪 THREE DOORS
 
-**Three doors. Four rounds. One chance to survive.**
+**Three doors. One hundred rounds. Extra lives.**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Dependencies](https://img.shields.io/badge/dependencies-zero-22C55E)
-![Game](https://img.shields.io/badge/game-terminal-8B5CF6)
+[🎮 Speel direct in je browser](https://arianskb.github.io/three-doors/)
 
-Een klein Python-spel waarin je elke ronde een deur kiest. Haal jij de vierde ronde?
+## Spelregels
 
-</div>
+Kies deur **1**, **2** of **3**. Elke geldige keuze heeft **33% kans op verlies**. Haal alle **100 rondes** om te winnen.
 
----
+- Je begint met **0 extra levens**.
+- Na elke **10 overleefde rondes** krijg je één extra leven. Je ziet een melding als je er een verdient.
+- Bij een foute keuze gebruik je automatisch één extra leven en ga je naar de volgende ronde. Je ziet hoeveel levens overblijven.
+- Een ronde waarin je een leven gebruikt telt niet mee als overleefde ronde voor het verdienen van levens.
+- Verlies je zonder extra levens? Dan is het game over.
+- Na winst of definitief verlies opent na **3 seconden** de bijbehorende YouTube-video.
 
-## 🎮 Zo werkt het
+## Webversie
 
-Kies deur **1**, **2** of **3**. Elke keuze heeft **33% kans op verlies**. Overleef vier rondes om te winnen. De deuren hebben dezelfde kans: je keuze verandert de moeilijkheid niet.
+Speel op **[arianskb.github.io/three-doors](https://arianskb.github.io/three-doors/)**, of open `index.html` lokaal. Klik op een deur of gebruik de toetsen **1**, **2** en **3**. Er is een teller voor je extra levens. Je hoeft niets te installeren.
 
-- Ongeldige invoer kost geen ronde.
-- Met **Q** stop je het spel.
-- Na winst of verlies opent na drie seconden een YouTube-video in je browser.
-- Kleuren verschijnen automatisch in terminals die ANSI-kleuren ondersteunen; bij omgeleide uitvoer blijft de tekst zonder kleurcodes.
+## Python-versie
 
-```text
-  THREE DOORS
-  Choose a door. Survive four rounds.
-
-  ROUND 1 / 4
-  +-------+   +-------+   +-------+
-  |       |   |       |   |       |
-  |   1   |   |   2   |   |   3   |
-  |     o |   |     o |   |     o |
-  +-------+   +-------+   +-------+
-
-  Choose [1 / 2 / 3 / Q]: 2
-  You survived!
-```
-
-## 🚀 Starten
-
-Installeer Python 3.10 of nieuwer, open deze projectmap in je terminal en voer uit:
+De Python-versie staat in `game.py` en gebruikt dezelfde spelregels. Start vanuit de projectmap:
 
 ```bash
 python3 game.py
 ```
 
-Op Windows kun je ook `py game.py` gebruiken. Je hoeft geen extra pakketten te installeren.
+Op Windows kun je `py game.py` gebruiken. De code gebruikt alleen ingebouwde Python-modules. Ongeldige invoer kost geen ronde.
 
-Liever spelen zonder dat de browser opent?
-
-```bash
-python3 game.py --no-video
-```
-
-Met `--no-delay` sla je alleen de wachttijd voor de video over.
-
-## 🧠 Wat zit erin?
-
-| Onderdeel | Gebruik |
-| :--- | :--- |
-| `random` | Bepaalt per geldige keuze of je overleeft |
-| `for` en `while` | Spelrondes en invoercontrole |
-| `if` | Verlies, winst en stoppen afhandelen |
-| Functies | Layout, spel en starten apart houden |
-| `webbrowser` | Opent de video die bij de uitkomst hoort |
-| `argparse` | Opties voor video's en wachttijd |
-
-De kans om alle vier rondes te overleven is ongeveer **20,15%** (`0.67 ** 4`).
-
-## ✅ Controleren
+## Controles
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-De tests controleren onder andere verlies in de laatste ronde, winst, ongeldige invoer en stoppen. Tijdens deze tests openen geen video's.
-
-## 📁 Bestanden
-
-```text
-three-doors/
-├── game.py            # Het spel
-├── tests/
-│   └── test_game.py   # Controles van de spelregels
-└── README.md          # Uitleg en starten
-```
+De controles testen onder andere winst na 100 rondes, het verdienen en gebruiken van levens, ongeldige invoer en verlies zonder levens. Tijdens de tests worden video’s en wachttijden overgeslagen.
