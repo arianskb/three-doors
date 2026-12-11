@@ -39,7 +39,7 @@
           <button class="door-button" data-door="3" aria-label="Kies deur 3"><span class="door-frame"><span class="inside" aria-hidden="true"></span><span class="door"><span class="door-number">03</span><span class="handle"></span></span></span><span class="door-caption">Deur drie <span class="key">3</span></span></button>
         </div>
       </div>
-      <div class="arena-bottom"><span><span class="live-dot"></span>Elke 10 overleefde rondes: +1 leven</span><button class="restart" id="restart" aria-label="Nieuw spel starten">↻ &nbsp; Opnieuw beginnen</button></div>
+      <div class="arena-bottom"><span><span class="live-dot"></span>Elke 5 overleefde rondes: +1 leven</span><button class="restart" id="restart" aria-label="Nieuw spel starten">↻ &nbsp; Opnieuw beginnen</button></div>
       <div class="overlay" id="overlay" hidden>
         <div class="result" id="result">
           <div class="result-icon" id="result-icon" aria-hidden="true">✓</div>
@@ -53,7 +53,7 @@
     </section>
     <section class="details" aria-label="Spelregels">
       <div class="detail"><span class="n">01 /</span><div><h2>Kies je deur</h2><p>Klik op een deur of gebruik de toetsen 1, 2 en 3.<br>Elke deur heeft dezelfde kans.</p></div></div>
-      <div class="detail"><span class="n">02 /</span><div><h2>Daag het toeval uit</h2><p>Elke keuze heeft 33% kans op verlies.<br>Elke 10 overleefde rondes verdien je een leven.</p></div></div>
+      <div class="detail"><span class="n">02 /</span><div><h2>Daag het toeval uit</h2><p>Elke keuze heeft 33% kans op verlies.<br>Elke 5 overleefde rondes verdien je een leven.</p></div></div>
       <div class="detail"><span class="n">03 /</span><div><h2>Haal de overkant</h2><p>Haal ronde 100 om te winnen.<br>Een extra leven redt je bij een foute keuze.</p></div></div>
     </section>
     <footer><span>Gemaakt door Arian · <a href="https://github.com/arianskb/three-doors" target="_blank" rel="noopener noreferrer">Bekijk de code ↗</a></span><span class="rules-note">Je start met 0 extra levens</span></footer>
@@ -149,7 +149,7 @@
         }
       } else {
         survivedRounds++;
-        if (survivedRounds % 10 === 0) {
+        if (survivedRounds % 5 === 0) {
           lives++;
           status.textContent = 'Extra leven verdiend! ' + survivedRounds + ' rondes overleefd. Levens: ' + lives + '.';
         } else {
