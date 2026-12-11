@@ -1,4 +1,4 @@
-# 🚪 THREE DOORS
+# 🚪 THREE DOORS/Rage Room
 
 **Three doors. One hundred rounds. Extra lives.**
 
@@ -9,7 +9,7 @@
 Kies deur **1**, **2** of **3**. Elke geldige keuze heeft **33% kans op verlies**. Haal alle **100 rondes** om te winnen.
 
 - Je begint met **0 extra levens**.
-- Na elke **10 overleefde rondes** krijg je één extra leven. Je ziet een melding als je er een verdient.
+- Na elke **5 overleefde rondes** krijg je één extra leven. Je ziet een melding als je er een verdient.
 - Bij een foute keuze gebruik je automatisch één extra leven en ga je naar de volgende ronde. Je ziet hoeveel levens overblijven.
 - Een ronde waarin je een leven gebruikt telt niet mee als overleefde ronde voor het verdienen van levens.
 - Verlies je zonder extra levens? Dan is het game over.
