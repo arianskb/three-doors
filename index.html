@@ -21,13 +21,13 @@
   </header>
   <main>
     <section class="intro" aria-labelledby="title">
-      <div><p class="eyebrow">Drie deuren. Honderd rondes. Extra levens.</p><h1 id="title">Durf jij<br>te <em>kiezen?</em></h1></div>
-      <p class="description">Achter elke deur wacht het onbekende.<br>Kies een deur, trotseer het toeval en<br>haal ronde 100 met je extra levens.</p>
+      <div><p class="eyebrow">Drie deuren. Vijftig rondes. Extra levens.</p><h1 id="title">Durf jij<br>te <em>kiezen?</em></h1></div>
+      <p class="description">Achter elke deur wacht het onbekende.<br>Kies een deur, trotseer het toeval en<br>haal ronde 50 met je extra levens.</p>
     </section>
     <section class="arena" aria-label="Speelveld">
       <div class="arena-top">
-        <div class="round">Jouw voortgang <strong id="round">01 <small>/ 100</small></strong></div>
-        <div class="progress" aria-label="Ronde 1 van 100"><span class="current"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="round">Jouw voortgang <strong id="round">01 <small>/ 50</small></strong></div>
+        <div class="progress" aria-label="Ronde 1 van 50"><span class="current"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="lives" aria-live="polite">Levens: <strong id="lives">0</strong></div>
         <div class="risk"><b>33%</b> kans op verlies per keuze</div>
       </div>
@@ -54,12 +54,12 @@
     <section class="details" aria-label="Spelregels">
       <div class="detail"><span class="n">01 /</span><div><h2>Kies je deur</h2><p>Klik op een deur of gebruik de toetsen 1, 2 en 3.<br>Elke deur heeft dezelfde kans.</p></div></div>
       <div class="detail"><span class="n">02 /</span><div><h2>Daag het toeval uit</h2><p>Elke keuze heeft 33% kans op verlies.<br>Elke 5 overleefde rondes verdien je een leven.</p></div></div>
-      <div class="detail"><span class="n">03 /</span><div><h2>Haal de overkant</h2><p>Haal ronde 100 om te winnen.<br>Een extra leven redt je bij een foute keuze.</p></div></div>
+      <div class="detail"><span class="n">03 /</span><div><h2>Haal de overkant</h2><p>Haal ronde 50 om te winnen.<br>Een extra leven redt je bij een foute keuze.</p></div></div>
     </section>
     <footer><span>Gemaakt door Arian · <a href="https://github.com/arianskb/three-doors" target="_blank" rel="noopener noreferrer">Bekijk de code ↗</a></span><span class="rules-note">Je start met 0 extra levens</span></footer>
   </main>
   <script>
-    const MAX_ROUNDS = 100;
+    const MAX_ROUNDS = 50;
     const DEATH_CHANCE = 0.33;
     const doors = [...document.querySelectorAll('.door-button')];
     const status = document.getElementById('status');
@@ -72,11 +72,11 @@
     let timer;
 
     function updateProgress() {
-      document.getElementById('round').innerHTML = `${String(round).padStart(2, '0')} <small>/ 100</small>`;
+      document.getElementById('round').innerHTML = `${String(round).padStart(2, '0')} <small>/ 50</small>`;
       document.getElementById('lives').textContent = lives;
       document.querySelector('.progress').setAttribute('aria-label', `Ronde ${round} van ${MAX_ROUNDS}`);
       document.querySelectorAll('.progress span').forEach((step, index) => {
-        const segment = Math.floor((round - 1) / 10);
+        const segment = Math.floor((round - 1) / 5);
         step.className = index < segment ? 'done' : index === segment ? 'current' : '';
       });
     }
@@ -113,7 +113,7 @@
       document.getElementById('result-label').textContent = won ? 'Tegen alle verwachtingen in' : 'Het lot heeft gekozen';
       document.getElementById('result-title').textContent = won ? 'Je hebt het gehaald.' : 'Deze deur was de laatste.';
       document.getElementById('result-description').textContent = won
-        ? `Je hebt alle 100 rondes gehaald! ${survivedRounds} rondes overleefd en nog ${lives} extra levens over. Durf je opnieuw?`
+        ? `Je hebt alle 50 rondes gehaald! ${survivedRounds} rondes overleefd en nog ${lives} extra levens over. Durf je opnieuw?`
         : `Game over in ronde ${round}. Je hebt ${survivedRounds} rondes overleefd en geen extra levens meer.`;
       const videoUrl = won
         ? 'https://youtu.be/Aq5WXmQQooo?si=Cs-M-oZfZBP8U8Vb'
