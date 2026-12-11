@@ -32,7 +32,7 @@ while spel_actief and ronde <= max_rondes:
         else:
             overleefde_rondes += 1
 
-            if overleefde_rondes % 10 == 0:
+            if overleefde_rondes % 5 == 0:
                 leven += 1
                 print(f"extra life earned! Lives: {leven}")
 
